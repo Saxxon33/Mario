@@ -122,57 +122,17 @@ class Kuppa extends Mario
 	}
 
 	// -----------------------------------------------------
-	hit(play)
+	hit(obj, dir)
 	{
-		var hit = false;
-		var is_hit = false;
-		// left side 
-		var play_rt = play.x + play.width;
-		if (this.x == play_rt)
-		{
-			var play_y1 = play.y;
-			var play_y2 = play.y + play.height;
-			for (let y = play_y1; y <= play_y2; y++)
-			{
-				if (y > this.y && y < this.y + this.height)
-					// console.log("hit left");
-					hit = true;
+		if (obj.type == "player") {
+			if (dir == "down"){
+				obj.is_hit();
+			} else if (dir == "right"){
+				obj.is_hit();
+			} else if (dir == "left"){
+				obj.is_hit();
 			}
 		}
-		
-		// right side
-		var kuppa_rt = this.x + this.width;
-		if (kuppa_rt == play.x)
-		{
-			var play_y1 = play.y;
-			var play_y2 = play.y + play.height;
-			for (let y = play_y1; y <= play_y2; y++)
-			{
-				if (y > this.y && y < this.y + this.height)
-					// console.log("hit right");
-					hit = true;
-			}
-		}
-
-		//top 
-		var play_bot = play.y + play.height;
-		if (play_bot == this.y)
-		{
-			var play_x1 = play.x;
-			var play_x2 = play.x + play.width;
-			for (let x = play_x1; x <= play_x2; x++)
-			{
-				if (x > this.x && x < this.x + this.width)
-					// console.log("kill crab");
-					is_hit = true;
-			}
-		}
-
-		if (hit){
-			play.is_hit();
-		}
-		else if (is_hit)
-			this.is_hit();
 	}
 
 	// ---------------------------------------------

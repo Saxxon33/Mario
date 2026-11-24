@@ -10,6 +10,12 @@ class Blocks
 		this.x = x;
 		this.y = y;
 
+		// collision variables
+		this.top = this.y;
+		this.bot = this.y + this.height;
+		this.lt_side = this.x;
+		this.rt_side = this.x + this.width;
+
 		switch (style)
 		{
 			case "bricks":

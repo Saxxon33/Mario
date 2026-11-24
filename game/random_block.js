@@ -15,6 +15,12 @@ class Random_Blocks extends Blocks
 		this.type = "trap";
 		this.count = 0;
 		this.name = "Random Blocks";
+
+		// collision variables
+		this.top = this.y;
+		this.bot = this.y + this.height;
+		this.lt_side = this.x;
+		this.rt_side = this.x + this.width;
 	
 	}
 

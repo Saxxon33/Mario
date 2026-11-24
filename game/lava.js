@@ -10,6 +10,11 @@ class Lava
 		this.y = y;
 		this.width = w;
 		this.height = canvas_height - this.y;
+		
+		// collision variables
+		this.top = this.y + this.height * (2/3); // able to go into lava
+		this.bot = this.y + this.height;
+		this.lt_side = this.x;
 		this.rt_side = this.x + this.width;
 
 		this.image1 = new Image();
@@ -53,7 +58,8 @@ class Lava
 		// console.log("mario bot " + play.bot);
 		if (play.x >= this.x && play.rt_side <= this.rt_side)
 		{
-			if (play.bot > this.y)
+			
+			if (play.bot >= this.top)
 			{
 				// console.log("mario bot " + play.bot);
 				// console.log("lave: " + this.y);

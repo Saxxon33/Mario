@@ -76,6 +76,13 @@ class Mario
 		}
 	}
 
+	// ******************************************************
+	control(all_obj, Canvas)
+	{
+		this.gravity(all_obj, Canvas);
+		// this.hearts.control(this.health);
+	}
+
 	// *******************************************************
 	// Move Functions
 	move_left(non_play, Canvas)
@@ -130,12 +137,7 @@ class Mario
 		}
 	}
 
-	// ******************************************************
-	control(all_obj, Canvas)
-	{
-		this.gravity(all_obj, Canvas);
-		this.hearts.control(this.health);
-	}
+	
 
 	// ********************************************************
 	gravity (all_obj, Canvas)
@@ -268,6 +270,7 @@ class Mario
 	// ---------------------------------------------
 	Collision_Right(objects, Canvas){
 		this.update_coord();
+		var hit_obj = null;
 		var dist = this.v_x;
 		var move_dist = this.rt_side + dist;
 
@@ -278,18 +281,25 @@ class Mario
 			{
 				if (move_dist >= objects[b].x &&  objects[b].x >= this.rt_side)
 				{
-					var obj_y1 = objects[b].y;
-					var obj_y2 = objects[b].y + objects[b].height;
-					for(let i= this.y; i <= this.bot ; i++)
+					var obj_y1 = objects[b].top;
+					var obj_y2 = objects[b].bot;
+					for(let i= this.top; i <= this.bot ; i++)
 					{
 						if (i > obj_y1 && i < obj_y2){
-							var dist2 = objects[b].x - (this.x + this.width);
+							var dist2 = objects[b].lt_side- (this.rt_side);
 						}
 					}
 				}
 			}
-			if (dist2 < dist)
-				dist = dist2;	
+			if (dist2 < dist){
+				dist = dist2;
+				hit_obj = objects[b];	
+			}
+		}
+
+		// hit enemy
+		if (hit_obj != null){
+			this.hit(hit_obj, "right");
 		}
 
 		// Screen Boundary
@@ -304,6 +314,7 @@ class Mario
 	// -------------------------------------------
 	Collision_Left(objects, Canvas) {
 		this.update_coord();
+		var hit_obj = null;
 		var dist = this.v_x;
 		var move_dist = this.x- dist;
 		// var x2 = this.x + this.width;
@@ -312,22 +323,30 @@ class Mario
 		{
 			if (objects[b].active)
 			{
-				var obj_x2 = objects[b].x + objects[b].width;
+				var obj_x2 = objects[b].rt_side;
 				if (move_dist <= obj_x2 &&  this.x >= obj_x2)
 				{
-					var obj_y1 = objects[b].y;
-					var obj_y2 = objects[b].y + objects[b].height;
-					for(let i= this.y; i <= this.bot ; i++)
+					var obj_y1 = objects[b].top;
+					var obj_y2 = objects[b].bot;
+					for(let i= this.top; i <= this.bot ; i++)
 					{
 						if (i > obj_y1 && i < obj_y2)
 							var dist2 = this.x - obj_x2;
 					}
 				}
 			}
-			if (dist == null || dist2 < dist)
-				dist = dist2;	
+			if (dist2 < dist) {
+				dist = dist2;
+				hit_obj = objects[b];
+			}
 		}
 
+		// hit enemy
+		if (hit_obj != null){
+			this.hit(hit_obj, "left");
+		}
+
+		// Screen Boundary
 		if (dist == this.v_x){
 			if (move_dist <= 0) {
 				dist = this.x;			
@@ -341,7 +360,7 @@ class Mario
 	hit (obj, dir) {
 		if (obj.type == "enemy") {
 			if (dir == "down"){
-				console.log(`${obj.name} is hit`);
+				// console.log(`Mario: ${obj.name} is hit`);
 				obj.is_hit();
 			}
 		}
@@ -350,21 +369,10 @@ class Mario
 	// ---------------------------------------------------------------
 	is_hit()
 	{
-		if (this.health > 0 && this.damage == false)
+		if (this.health > 0) // && this.damage == false)
 		{
 			this.health -= 1;
-			this.damage = true;
-			// console.log("Mario hit: " + this.health);
-		}
-
-		if (this.damage)
-		{
-			++this.damage_cnt;
-		}	
-		if (this.damage_cnt == 4)
-		{
-			this.damage_cnt = 0;
-			this.damage = false;
+			this.hearts.Heart_Decrease();
 		}
 	}
 
@@ -372,6 +380,7 @@ class Mario
 	is_dead()
 	{
 		this.health = 0;
+		this.hearts.Heart_Zero();
 	}
 
 	// -----------------------------------------------------------

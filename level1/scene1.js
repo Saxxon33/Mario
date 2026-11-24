@@ -11,9 +11,10 @@ var block3 = new Blocks(680, 450, 3, "bricks", canvas_width, canvas_height); // 
 var floor = new Blocks(0, 0, 5, "block_floor", canvas_width, canvas_height);
 var pipe1 = new Pipe(850, 200, "up", canvas_width, canvas_height);
 var door1 = new Door(900, 190, 50, 50);
+// door1.draw_rect = true;
 
-var crab1 = new Crab(600, 30);
-var crab2 = new Crab(250, 30);
+var crab1 = new Crab(650, 30);
+var crab2 = new Crab(500, canvas_height - 100);
 
 var objs = [pipe1, block1, block2, block3, floor, crab1, crab2 , door1];
 var scene1 = new Scene(50, 450, "#007FFF", objs); // #007FFF blue

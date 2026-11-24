@@ -10,7 +10,7 @@ var block4 = new Blocks(400, 250, 3, "double_bricks", canvas_width, canvas_heigh
 var block5 = new Blocks(700, 250, 5, "double_bricks", canvas_width, canvas_height); // 560 to coonnect ot pipe
 var lava1 = new Lava(0, 400, canvas_width, canvas_height);
 var door2 = new Door(canvas_width-100, 250-175, 100, 175);
-door2.active = true;
+door2.draw_door = true;
 var pipe2 = new Pipe(30, 35, "down", canvas_width, canvas_height);
 
 // var floor = new Blocks(0, 0, 5, "block_floor", canvas_width, canvas_height);

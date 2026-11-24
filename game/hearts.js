@@ -29,10 +29,8 @@ class Hearts
 	// -----------------------------------------------------------
 	draw (Canvas)
 	{
-		// Canvas
 		var can1 = Canvas.getContext("2d");
 
-		// Image Upload
 		var heart_cnt = 1;
 		for (let x = 0; x < 4; x++)
 		{
@@ -48,6 +46,16 @@ class Hearts
 			can1.drawImage(this.img, x_pos, this.y, this.width, this.height);
 			++heart_cnt;
 		}
+	}
+
+	// ------------------------------------------------------------------------
+	Heart_Decrease(){
+		--this.heart_num;
+	}
+
+	// ---------------------------------------------------------------------
+	Heart_Zero() {
+		this.heart_num = 0;
 	}
 }
 

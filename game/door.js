@@ -4,7 +4,9 @@ class Door
 	{
 		this.name = "door";
 		this.type = "change";
-		this.active = false; //display door
+		this.active = true; // for collisions
+		this.draw_door = false; // draw door
+		this.draw_rect = false; // display rectangle for placement
 		this.x = x;
 		this.y = y;
 		this.width = w;
@@ -27,79 +29,61 @@ class Door
 	// ---------------------------------------------------------------
 	control (player)
 	{
-		this.hit(player);
+		this.is_hit(player);
 	}
 
 	// ---------------------------------------------------------
 	draw (Canvas)
 	{
-		var can1 = Canvas.getContext("2d");
-		can1.drawImage(this.img, this.x, this.y, this.width, this.height);
-		
-		// can1.strokeRect(this.x, this.y, this.width, this.height);
-
+		if (this.draw_door == true) {
+			var can1 = Canvas.getContext("2d");
+			can1.drawImage(this.img, this.x, this.y, this.width, this.height);
+		} else if (this.draw_rect == true) {
+			var can1 = Canvas.getContext("2d");
+			can1.strokeRect(this.x, this.y, this.width, this.height);
+		}
 	}
 
 	// ------------------------------------------------------------
-	hit(play)
+	is_hit(play)
 	{
 		var is_hit = false;
 		// left side 
-		var play_rt = play.x + play.width;
-		if (this.x == play_rt)
+		if (this.x == play.rt_side)
 		{
-			var play_y1 = play.y;
-			var play_y2 = play.y + play.height;
-			for (let y = play_y1; y <= play_y2; y++)
+			for (let y = play.top; y <= play.bot; y++)
 			{
-				if (y > this.y && y < this.y + this.height)
+				if (y > this.top && y < this.bot)
 					// console.log("hit left");
 					is_hit = true;
 			}
 		}
 		
 		// right side
-		var door_rt = this.x + this.width;
-		if (door_rt == play.x)
+		if (this.rt_side == play.lt_side)
 		{
-			var play_y1 = play.y;
-			var play_y2 = play.y + play.height;
-			for (let y = play_y1; y <= play_y2; y++)
+			for (let y = play.top; y <= play.bot; y++)
 			{
-				if (y > this.y && y < this.y + this.height)
+				if (y > this.top && y < this.bot)
 					// console.log("hit right");
 					is_hit = true;
 			}
 		}
 
 		//top 
-		var play_bot = play.y + play.height;
-		if (play_bot == this.y)
+
+		if (play.bot == this.top)
 		{
-			var play_x1 = play.x;
-			var play_x2 = play.x + play.width;
+			var play_x1 = play.lt_side;
+			var play_x2 = play.rt_side;
 			for (let x = play_x1; x <= play_x2; x++)
 			{
-				if (x > this.x && x < this.x + this.width)
+				if (x > this.lt_side && x < this.rt_side)
 					// console.log("hit top");
 					is_hit = true;
 			}
 		}
 
-		// bottom
-		/*
-		if (play.top == this.bot)
-		{
-			var play_x1 = play.x;
-			var play_x2 = play.rt_side;
-			for (let x = play_x1; x <= play_x2; x++)
-			{
-				if (x > this.x && x < this.x + this.width)
-					console.log("hit bottom");
-					is_hit = true;
-			}
-		}
-		*/
 		if (is_hit == true) {
 			this.change = true;
 		}
