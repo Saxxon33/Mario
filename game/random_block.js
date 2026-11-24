@@ -28,7 +28,6 @@ class Random_Blocks extends Blocks
 			this.num = extra;
 			this.width = this.num * this.height;
 			this.update_coord();
-			console.log(this.width);
 		}
 		
 

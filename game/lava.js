@@ -3,16 +3,21 @@ class Lava
 	constructor(x, y, w, canvas_height)
 	{
 		this.active = true;
+		this.name = "lava";
 		this.type = "trap";
+		this.timer = 0;
 		this.x = x;
 		this.y = y;
 		this.width = w;
 		this.height = canvas_height - this.y;
 		this.rt_side = this.x + this.width;
 
-		this.image1 = "./img/lava1.png";
-		this.image2 = "./img/lava2.png";
-		this.image3 = "./img/lava3.png";
+		this.image1 = new Image();
+		this.image1.src = "./img/lava1.png";
+		this.image2 = new Image();
+		this.image2.src = "./img/lava2.png";
+		this.image3 = new Image();
+		this.image3.src = "./img/lava3.png";
 		this.img = this.image1;
 	}
 
@@ -38,14 +43,8 @@ class Lava
 	draw(Canvas)
 	{
 		var can1 = Canvas.getContext("2d");
-
-		// can1.fillStyle = "green";
-		// can1.fillRect(this.x, this.y, this.width, this.height);
-
-		this.chg_img();
-		var img = new Image();
-		img.src = this.img;
-		can1.drawImage(img, this.x, this.y, this.width, this.height);
+		this.img_timer();
+		can1.drawImage(this.img, this.x, this.y, this.width, this.height);
 	}
 
 	// -------------------------------------------------------------------
@@ -60,6 +59,15 @@ class Lava
 				// console.log("lave: " + this.y);
 				play.is_dead();
 			}
+		}
+	}
+
+	// -----------------------------------------------------
+	img_timer(){
+		++this.timer;
+		if (this.timer == 10){
+			this.chg_img();
+			this.timer = 0;
 		}
 	}
 }

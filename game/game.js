@@ -1,28 +1,39 @@
+import {Mario} from "./mario.js";
+import {canvas_height, canvas_width} from "./canvas.js";
+import {level1} from "../level1/level1.js";
+
 class Game
 {
-	constructor(play1, grav, canvas)
+	constructor()
 	{
 		this.type = "game";
-		this.objs = [];
-		this.play1 = play1;
-		this.grav = grav;
+		// this.objs = [];
+		this.player = new Mario(50, 100);
+		this.grav = 250;
+		this.interval = 300;
 
 		// Canvas
-		this.Canvas = document.getElementById(canvas);
+		this.Canvas = document.getElementById("canvas1");
+		this.Canvas.width = canvas_width;
+		this.Canvas.height = canvas_height;
 		this.can1 = this.Canvas.getContext("2d");
 
 		// level and scenes
-		this.level = 1;
-		this.scene = 1;
+		this.level = level1;
+		this.scene_num = 0;
+		this.scene = level1[this.scene_num];
+		this.Set_Scene(this.scene);
+
 	}
 
 	// ----------------------------------------------------------
 	draw_can ()
 	{
-		for (let x in this.objs)
+		var objs = this.scene.objs;
+		for (let x in objs)
 		{
-			if (this.objs[x].active)
-				this.objs[x].draw(this.Canvas);
+			if (objs[x].active)
+				objs[x].draw(this.Canvas);
 		}
 	}
 
@@ -41,6 +52,7 @@ class Game
 		this.can1.fillText("Game Over", text_x, text_y);
 	}
 
+	// ------------------------------------------------------
 	game_won()
 	{
 		this.can1.font = "100px Arial";
@@ -60,25 +72,30 @@ class Game
 
 	// --------------------------------------------------------
 	game_control ()
-	{
-		for (let x in this.objs)
+	{	
+		var objs = this.scene.objs;
+		this.player.control(objs, this.Canvas);
+		for (let x in objs)
 		{
-			if (this.objs[x].type == "enemy" )
-				{this.objs[x].control(this.objs, this.grav, this.play1, this.Canvas);}
-			else if (this.objs[x].type == "player")
-				{this.objs[x].control(this.objs, this.grav, this.Canvas);}
-			else if (this.objs[x].type == "change")
+			// console.log(`${this.objs[x].name}, ${this.objs[x].type}`);	
+			if (objs[x].type == "enemy" )
+				{objs[x].control(objs, this.player, this.Canvas);}
+			// else if (objs[x].type == "player")
+				// {this.objs[x].control(objs, this.Canvas);}
+			else if (objs[x].type == "change")
 			{
-				this.objs[x].control(this.play1);
-				if (this.objs[x].chg == true)
+				objs[x].control(this.player);
+				if (objs[x].change == true)
 				{
-					this.new_scene(this.objs[x].next);
+					// console.log("door open");
+					this.Change_Scene();
+					// this.new_scene(this.objs[x].next);
 					// console.log("Scene2");
 				}
 			}
-			else if (this.objs[x].type == "trap")
+			else if (objs[x].type == "trap")
 			{
-				this.objs[x].control(this.play1);
+				objs[x].control(this.player);
 			} else {}
 
 		}
@@ -87,23 +104,57 @@ class Game
 	// ------------------------------------------------------------------------
 	start_player(x, y)
 	{
-		this.play1.chg_image("normal");
-		this.play1.x = x;
-		this.play1.y = y;
+		this.player.chg_image("normal");
+		this.player.x = x;
+		this.player.y = y;
 	}
 
 	// ---------------------------------------------------------------
-	new_scene (scene)
+	Set_Scene (scene)
 	{
+		this.scene = scene;
 		this.bg_color(scene.color);
 		this.start_player(scene.x, scene.y);
-		scene.objs.push(this.play1);
-		this.objs = scene.objs;
+		scene.objs.push(this.player);
 	}
 
+	// ------------------------------------------------------------------
+	Change_Scene() {
+		//console.log("Change Scene");
+		var max_scene = this.level.length-1;
+		if (this.scene_num < max_scene){
+			++this.scene_num;
+			this.Set_Scene(this.level[this.scene_num]);
+		} else if (this.scene_num == max_scene) {
+			// change level
+		}
+	}
+
+	// ---------------------------------------------------------------
 	update_objs(new_obj)
 	{
 		this.objs = new_obj;
+	}
+
+
+	// -----------------------------------------------------------------------
+	animate() {
+		//requestAnimationFrame(animate);
+		this.can1.clearRect(0, 0, this.Canvas.width, this.Canvas.height);	
+		this.draw_can(); 
+
+		if (this.player.health == 0)
+		{
+			this.game_over();
+			// clearInterval(game_loop);
+		}
+		/*
+		if (kuppa1.health == 0)
+		{
+			game1.game_won();
+			//clearInterval(game_loop);
+		}
+		*/
 	}
 
 

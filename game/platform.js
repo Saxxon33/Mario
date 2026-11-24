@@ -2,6 +2,7 @@ class Platform
 {
 	constructor (color, x, bottom, canvas)
 	{
+		this.name = "Platform";
 		this.type = "object";
 		this.active = true;
 

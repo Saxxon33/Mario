@@ -13,8 +13,10 @@ class Hearts
 		this.type = "metric";
 
 		// Images
-		this.red = "./img/red_heart.png";
-		this.black = "./img/black_heart.png";
+		this.red = new Image();
+		this.red.src = "./img/red_heart.png";
+		this.black = new Image();
+		this.black.src = "./img/black_heart.png";
 		this.img = this.red;
 	}
 
@@ -42,9 +44,8 @@ class Hearts
 			else
 				{this.img = this.black;}
 			
-			var img = new Image();
-			img.src = this.img;
-			can1.drawImage(img, x_pos, this.y, this.width, this.height);
+
+			can1.drawImage(this.img, x_pos, this.y, this.width, this.height);
 			++heart_cnt;
 		}
 	}

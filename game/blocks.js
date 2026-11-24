@@ -5,7 +5,6 @@ class Blocks
 		// Canvs Vars
 
 		this.style = style;
-		this.name = "blocks";
 		this.type = "object";
 		this.active = true;
 		this.x = x;
@@ -14,21 +13,27 @@ class Blocks
 		switch (style)
 		{
 			case "bricks":
-				this.img = "./img/bricks2.png";
+				this.name = "bricks";
+				this.img = new Image();
+				this.img.src = "./img/bricks2.png";
 				this.block = 60;
 				this.num = num;
 				this.width = this.num * this.block;
 				this.height = this.block;
 				break;
 			case "blocks":
-				this.img = "./img/block2.png";
+				this.name = "blocks";
+				this.img = new Image();
+				this.img.src = "./img/block2.png";
 				this.block = 40;
 				this.num = num;
 				this.width = this.num * this.block;
 				this.height = this.block;
 				break;
 			case "block_floor":
-				this.img = "./img/block2.png";
+				this.name = "brick_floor";
+				this.img = new Image();
+				this.img.src = "./img/block2.png";
 				this.x = 0;
 				this.block = 40;
 				this.height = this.block;	
@@ -37,7 +42,9 @@ class Blocks
 				this.num = canvas_width / this.block + canvas_width % this.block;			
 				break;
 			case "double_bricks":
-				this.img = "./img/bricks2.png";
+				this.name = "double_bricks";
+				this.img = new Image();
+				this.img.src = "./img/bricks2.png";
 				this.block = 60;
 				this.num = num;
 				this.width = this.num * this.block;
@@ -59,15 +66,13 @@ class Blocks
 	{
 		var can1 = Canvas.getContext("2d");
 		var y2 = this.y + this.block; // for double bricks
-
 		for(let x=0;  x< this.num; x++)
 		{
 			var x_pos = this.x + this.block * x;
-			var img = new Image();
-			img.src = this.img;
-			can1.drawImage(img, x_pos, this.y, this.block, this.block);
+			
+			can1.drawImage(this.img, x_pos, this.y, this.block, this.block);
 			if (this.style == "double_bricks")
-				{can1.drawImage(img, x_pos, y2, this.block, this.block);}
+				{can1.drawImage(this.img, x_pos, y2, this.block, this.block);}
 
 		}
 

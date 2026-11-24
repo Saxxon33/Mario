@@ -20,15 +20,31 @@ class Kuppa extends Mario
 		this.rt_side = this.x + this.width;
 
 		// Images
-		this.normal_img = './img/kuppa1.png';
-		this.img = this.normal_img;
 		this.rt_num = 0;
-		this.walk_rt = ['./img/kuppa2.png', './img/kuppa3.png', './img/kuppa1.png'];
 		this.lt_num = 0;
-		this.walk_lt = ['./img/kuppa1_lt.png', './img/kuppa2_lt.png', './img/kuppa3_lt.png'];
-		this.jump_rt = "./img/kuppa_jump_rt.png";
-		this.jump_lt = "./img/kuppa_jump_lt.png";
-		this.jump_cen = "./img/kuppa_jump_rt.png";
+		this.img_dir = "./img/Kuppa";
+		this.normal_img = new Image();
+		this.normal_img.src = this.img_dir + '/kuppa1.png';
+		this.img = this.normal_img;
+		
+		this.walk_rt1 = new Image();
+		this.walk_rt1.src = this.img_dir + '/kuppa2.png';
+		this.walk_rt2 = new Image();
+		this.walk_rt2.src = this.img_dir +'/kuppa1.png';
+		this.walk_rt = [this.walk_rt1, this.walk_rt2];	
+		
+		this.walk_lt1 = new Image();
+		this.walk_lt1.src = this.img_dir + '/kuppa1_lt.png';
+		this.walk_lt2 = new Image();
+		this.walk_lt2.src = this.img_dir + '/kuppa2_lt.png';
+		this.walk_lt = [this.walk_lt1, this.walk_lt2];
+		
+		this.jump_rt = new Image();
+		this.jump_rt.src = this.img_dir + "/kuppa_jump_rt.png";
+		this.jump_lt = new Image();
+		this.jump_lt.src = this.img_dir + "/kuppa_jump_lt.png";
+		this.jump_cen = new Image();
+		this.jump_cen.src = this.img_dir + "/kuppa_jump_rt.png";
 
 		this.active = true;
 		this.health = 3;
@@ -41,12 +57,11 @@ class Kuppa extends Mario
 	}
 
 	// ---------------------------------------------------------------------------
-	control(non_play, grav, play, Canvas)
+	control(non_play, play, Canvas)
 	{
-		//this.move_right(non_play, grav);
 		if (this.active)
 		{
-			this.gravity(non_play, grav, Canvas);
+			this.gravity(non_play, Canvas);
 			this.hit(play);
 			this.turn_face(play);
 
@@ -60,22 +75,22 @@ class Kuppa extends Mario
 				{
 					case 0:
 						// console.log("crab 0");
-						this.move_right(non_play, grav, Canvas);
+						this.move_right(non_play, Canvas);
 						++this.task_cnt;
 						break;
 					case 1:
 						// console.log("crab 1");
-						this.move_left(non_play, grav, Canvas);
+						this.move_left(non_play, Canvas);
 						++this.task_cnt;
 						break;
 					case 2:
 						if (this.face_rt == true){
 							this.right = true;
-							this.move_jump(non_play, grav, Canvas);
+							this.move_jump(non_play, Canvas);
 							this.right = false;
 						} else {
 							this.left = true;
-							this.move_jump(non_play, grav, Canvas);
+							this.move_jump(non_play, Canvas);
 							this.left = false;
 						}
 						this.task_cnt = 4;
@@ -98,10 +113,10 @@ class Kuppa extends Mario
 	turn_face(play)
 	{
 		if (play.x <= this.x){
-			this.img = './img/kuppa1_lt.png';
+			this.chg_image ("left");
 			this.face_rt = false;
 		} else if (play.x >= this.x) {
-			this.img = './img/kuppa1.png';
+			this.chg_image ("right");
 			this.face_rt = false;
 		}
 	}

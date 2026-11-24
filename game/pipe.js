@@ -1,52 +1,125 @@
 class Pipe
 {
-	constructor(x, y, dir, canvas_width, canvas_height)
+	constructor(x, y, dir, canvas_height, canvas_width)
 	{
 
 		this.active = true;
 		this.name = "pipe";
+		this.type = "object";
+		this.dir = dir;
 		this.x = x;
 		this.y = y;
-		this.width = 120;
-		this.height =  canvas_height - this.y;
+
+		this.width;
+		this.height;
+		this.cap_width = 120; //width of end
+		this.cap_height = 50;
+		this.pipe_width = 100; 
+		this.pipe_height = 50;
+		this.length;
+		this.num_pipe_seg;
 				
 		// collision 
-		this.bot = canvas_height; 
-		this.top = this.y;
-		this.lt_side = this.x;
-		this.rt_side = this.x + this.width;
+		this.bot; 
+		this.top;
+		this.lt_side;
+		this.rt_side;
 
 		// images
-		this.pipe_end = "./img/pipe_end.png";
-		this.img_pipe = "./img/pipe.png";
-	}
+		this.pipe_end = new Image();
+		this.pipe_end.src = "./img/pipe_end.png";
+		this.img_pipe = new Image();
+		this.img_pipe.src = "./img/pipe.png";
 
-	draw(Canvas)
-	{
-		//var Canvas = document.getElementById(canvas);;
-		var can1 = Canvas.getContext("2d");
-
-		var can_height = Canvas.height;
-		var height =  can_height - this.y;
-		this.bot = Canvas.height;
-
-		var img = new Image();
-		img.src = this.pipe_end;
-		can1.drawImage(img, this.x, this.y, this.width, 50);
-
-		var x_pos = this.x + 10;
-		var y_pos = this.y + 50;
-		var pipe_length = (height - 50) / 50 + 1;
-		
-		for (let y = 0; y <= pipe_length; y++)
-		{
-			var img2 = new Image();
-			img2.src = this.img_pipe;
-			can1.drawImage(img2, x_pos, y_pos, 100, 50);
-			y_pos += 50;
+		if (this.dir == "up"){
+			this.Set_Pipe_Up(canvas_height); // pipe opens at teh top
+		} else if (this.dir == "down") {
+			this.Set_Pipe_Down(); // pipe opens at bottom
 		}
 
 	}
+
+	// ----------------------------------------------------
+	draw(Canvas){
+		if (this.dir == "up"){
+			this.Draw_Pipe_Up(Canvas);
+		} else if (this.dir == "down") {
+			this.Draw_Pipe_Down(Canvas);
+		}
+	}
+
+	// ------------------------------------------------------
+	Set_Pipe_Up (ch)
+	{
+		// Pipe opens at top
+		this.length =  ch - this.y; // total length
+		var pipe_length = this.length - this.cap_height; //length minus cap
+
+		// Set variables for collisions
+		this.width = this.cap_width;
+		this.height = this.length;
+		this.top = this.y;
+		this.bot = ch;
+		this.rt_side = this.x + this.cap_width;
+		this.lt_side = this.x;
+		
+		
+		this.num_pipe_seg = pipe_length/ 50 + 1;
+	}
+
+	// -------------------------------------------------------------
+	Draw_Pipe_Up (Canvas) {
+		var can1 = Canvas.getContext("2d");
+		can1.drawImage(this.pipe_end, this.x, this.y, this.cap_width, this.cap_height);
+		var x_pos = this.x + 10;
+		var y_pos = this.y + 50;
+		
+		for (let y = 0; y <= this.num_pipe_seg; y++)
+		{
+			can1.drawImage(this.img_pipe, x_pos, y_pos, 100, 50);
+			y_pos += 50;
+		}
+		// can1.strokeRect(this.x, this.y, this.cap_width, this.length);
+
+	}
+
+	// ----------------------------------------------------------------
+	Set_Pipe_Down (Canvas)
+	{
+		// pipe opens at bottom
+		this.length =  this.y + this.cap_width;	// total length
+		var pipe_length =  this.y; // length of pipe (without end)
+		
+		// Set variables for collisions
+		this.width = this.cap_width;
+		this.height = this.length;
+		this.top = 0;
+		this.bot = pipe_length;
+		this.rt_side = this.y + this.cap_width;
+		this.lt_side = this.y;
+
+		this.num_pipe_seg = pipe_length / 50 + 1;
+		// console.log(`pipe seg: ${this.num_pipe_seg}`);
+	}
+
+	// ---------------------------------------------------------
+	Draw_Pipe_Down(Canvas) {
+		// Draw Pipe Cap
+		var can1 = Canvas.getContext("2d");
+		can1.drawImage(this.pipe_end, this.x, this.y, this.cap_width, this.cap_height);
+
+		var x_pos = this.x + 10;
+		var y_pos = this.y - 50;
+		
+		// console.log(`${this.num_pipe_seg}`);
+		for (let y = 0; y <= this.num_pipe_seg; y++)
+		{
+			can1.drawImage(this.img_pipe, x_pos, y_pos, 100, 50);
+			y_pos -= 50;
+		}
+	}
+
+
 }
 
 export {Pipe}
