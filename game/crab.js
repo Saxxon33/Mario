@@ -80,6 +80,7 @@ class Crab extends Mario
 		var move = this.Collision_Left(non_play, Canvas);
 		this.left = true;
 		this.x -= move
+		this.update_coord();
 	}
 
 	// -------------------------------------------------------
@@ -88,6 +89,7 @@ class Crab extends Mario
 		var move = this.Collision_Right(non_play, Canvas);
 		this.right = true;
 		this.x += move;
+		this.update_coord();
 	}
 	
 	// ---------------------------------------------------------

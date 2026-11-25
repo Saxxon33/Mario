@@ -24,27 +24,27 @@ class Kuppa extends Mario
 		this.lt_num = 0;
 		this.img_dir = "./img/Kuppa";
 		this.normal_img = new Image();
-		this.normal_img.src = this.img_dir + '/kuppa1.png';
+		this.normal_img.src = this.img_dir + '/Kuppa_center.png';
 		this.img = this.normal_img;
 		
 		this.walk_rt1 = new Image();
-		this.walk_rt1.src = this.img_dir + '/kuppa2.png';
+		this.walk_rt1.src = this.img_dir + '/Kuppa_rt1.png';
 		this.walk_rt2 = new Image();
-		this.walk_rt2.src = this.img_dir +'/kuppa1.png';
+		this.walk_rt2.src = this.img_dir +'/Kuppa_rt2.png';
 		this.walk_rt = [this.walk_rt1, this.walk_rt2];	
 		
 		this.walk_lt1 = new Image();
-		this.walk_lt1.src = this.img_dir + '/kuppa1_lt.png';
+		this.walk_lt1.src = this.img_dir + '/Kuppa_lt1.png';
 		this.walk_lt2 = new Image();
-		this.walk_lt2.src = this.img_dir + '/kuppa2_lt.png';
+		this.walk_lt2.src = this.img_dir + '/Kuppa_lt2.png';
 		this.walk_lt = [this.walk_lt1, this.walk_lt2];
 		
 		this.jump_rt = new Image();
-		this.jump_rt.src = this.img_dir + "/kuppa_jump_rt.png";
+		this.jump_rt.src = this.img_dir + "/Kuppa_rt2.png";
 		this.jump_lt = new Image();
-		this.jump_lt.src = this.img_dir + "/kuppa_jump_lt.png";
+		this.jump_lt.src = this.img_dir + "/Kuppa_lt2.png";
 		this.jump_cen = new Image();
-		this.jump_cen.src = this.img_dir + "/kuppa_jump_rt.png";
+		this.jump_cen.src = this.img_dir + "/Kuppa_center.png";
 
 		this.active = true;
 		this.health = 3;
