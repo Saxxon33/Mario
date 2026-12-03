@@ -1,6 +1,7 @@
 import {Mario} from "./mario.js";
 import {canvas_height, canvas_width} from "./canvas.js";
 import {level1} from "../level1/level1.js";
+import {Sound} from "./sound.js";
 
 class Game
 {
@@ -11,7 +12,7 @@ class Game
 		this.player = new Mario(50, 100);
 		this.grav = 250;
 		this.interval = 300;
-		this.game_on = true;
+		this.game_on = false;
 
 		// Canvas
 		this.Canvas = document.getElementById("canvas1");
@@ -25,12 +26,16 @@ class Game
 		this.scene = level1[this.scene_num];
 		this.Set_Scene(this.scene);
 
+		// game music
+		this.music = new Sound('./sound/game_music.mp3');
+
 	}
 
-		// --------------------------------------------------------
+	// --------------------------------------------------------
 	game_control ()
 	{	
 		if (this.game_on == true) {
+			this.music.play();
 			var objs = this.scene.objs;
 			this.player.control(objs, this.Canvas);
 			for (let x in objs)
@@ -90,6 +95,13 @@ class Game
 
 		// Make sure a 4 hearts are black
 		this.player.hearts.draw(this.Canvas);
+
+		// Stop music
+		this.music.pause();
+
+		// display restart button
+		var restart_but = document.getElementById("restart_button");
+		restart_but.style.display = "block";
 	}
 
 	// ------------------------------------------------------
@@ -131,7 +143,6 @@ class Game
 
 	// ------------------------------------------------------------------
 	Change_Scene() {
-		//console.log("Change Scene");
 		var max_scene = this.level.length-1;
 		if (this.scene_num < max_scene){
 			++this.scene_num;
@@ -157,6 +168,29 @@ class Game
 		}
 	}
 
+	// ---------------------------------------------------------
+	start_game() {
+		this.game_on = true;
+	}
+
+	// ----------------------------------------------------------------
+	restart_game() {
+		this.player.restart();
+		this.scene_num = 0;
+		this.scene = level1[this.scene_num];
+		var objs = this.scene.objs;
+		for (let x in objs)
+		{
+			//console.log(`${this.objs[x].name}, ${this.objs[x].type}`);	
+			if (objs[x].type == "enemy") {
+				objs[x].restart();
+			} else if (objs[x].type == "change") {
+				objs[x].change = false;
+			}
+		}
+		this.Set_Scene(this.scene);
+		this.game_on = true;
+	}
 
 } // end class
 

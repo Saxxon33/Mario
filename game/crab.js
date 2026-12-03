@@ -1,4 +1,6 @@
 import {Mario} from "./mario.js";
+import {Sound} from "./sound.js";
+
 
 class Crab extends Mario
 {
@@ -24,6 +26,15 @@ class Crab extends Mario
 		this.bot = this.y + this.height;
 		this.lt_side = this.x;
 		this.rt_side = this.x + this.width;
+
+		//health
+		this.health = 1;
+		this.health_max =1;
+		this.start_x = x;
+		this.start_y = y;
+
+		// sound
+		this.puff_sound = './sound/puff.mp3';
 	}
 
 	// ------------------------------------------------
@@ -128,7 +139,23 @@ class Crab extends Mario
 	{
 		// console.log(`crab: crab is hit`);
 		this.active = false;
+		this.play_death_sound();
 	}
+
+	// ----------------------------------------------------------
+	restart() {
+		this.active = true;
+		this.health = this.health_max;
+		this.x = this.start_x;
+		this.y = this.start_y;
+	}
+
+	// --------------------------------------------------
+	play_death_sound() {
+		var new_sound = new Sound(this.puff_sound);
+		new_sound.play();
+	}
+
 
 
 }

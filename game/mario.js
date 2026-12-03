@@ -1,4 +1,5 @@
 import {Hearts} from "./hearts.js";
+import {Sound} from "./sound.js";
 
 class Mario
 {
@@ -59,9 +60,15 @@ class Mario
 		
 		// health
 		this.health = 4;
+		this.health_max = 4;
 		this.hearts = new Hearts();
 		this.damage = false;
 		this.damage_cnt = 0;
+
+		// Sound
+		this.jump_sound = './sound/boing.mp3';
+		this.hurt_sound = './sound/pain.mp3';
+		this.death_sound = './sound/death_scream.mp3';
 	}
 
 	// *******************************************************
@@ -113,6 +120,8 @@ class Mario
 	// ------------------------------------------------------------
 	move_jump(non_play, Canvas)
 	{
+		this.play_jump_sound();
+		//this.jump_sound.cloneNode(true).play();
 		if (this.jump == false)
 		{
 			this.jump = true;
@@ -371,6 +380,7 @@ class Mario
 	{
 		if (this.health > 0) // && this.damage == false)
 		{
+			this.play_hurt_sound();
 			this.health -= 1;
 			this.hearts.Heart_Decrease();
 		}
@@ -379,6 +389,7 @@ class Mario
 	// -----------------------------------------------------------
 	is_dead()
 	{
+		this.play_death_sound();
 		this.health = 0;
 		this.hearts.Heart_Zero();
 	}
@@ -423,6 +434,38 @@ class Mario
 				break;
 		}
 		this.update_coord();
+	}
+
+	// ---------------------------------------------------------------------
+	restart() {
+		this.health = this.health_max;
+		if (this.type == "player") {
+			this.hearts.heart_num = this.health_max;
+		}
+	}
+
+	// ----------------------------------------------------------------------
+	play_jump_sound() {	
+		if (this.type == "player") {
+			var new_sound = new Sound(this.jump_sound);
+			new_sound.play();
+		}
+	}
+
+	// ----------------------------------------------------------------------
+	play_hurt_sound() {
+		if (this.type == "player") {
+			var new_sound = new Sound(this.hurt_sound);
+			new_sound.play();
+		}
+	}
+
+	// ----------------------------------------------------------------------
+	play_death_sound() {
+		if (this.type == "player") {
+			var new_sound = new Sound(this.death_sound);
+			new_sound.play();
+		}
 	}
 
 } // end class

@@ -10,6 +10,7 @@ addEventListener('keydown', function (event){
 addEventListener('keyup', function (event){
 	game1.player.player_stop(event);
 });
+
 // *****************************************************
 var game_loop = setInterval(function (){
 	game1.animate();
@@ -26,3 +27,20 @@ function game_loop(timestamp) {
 requestAnimationFrame(game_loop);
 */
 
+function start_game() {
+	game1.start_game();
+	var start_but = document.getElementById("start_button");
+	start_but.style.display = "none";
+}
+
+function restart() {
+	game1.restart_game();
+	var restart_but = document.getElementById("restart_button");
+	restart_but.style.display = "none";
+}
+
+var start = document.getElementById("start_button");
+start.addEventListener('click', start_game);
+
+var start = document.getElementById("restart_button");
+start.addEventListener('click', restart);

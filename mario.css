@@ -20,7 +20,18 @@ label {
 }
 
 h1 {
-	color: red;
+	color:  #C21807;
 	text-shadow: 2px 2px black;
 	text-align: center;
+}
+
+.game_button {
+	padding: 10px 20px;
+	background-color:  #C21807;
+	border: 2px black solid;
+	border-radius: 20px;
+}
+
+#restart_button {
+	display: none;
 }

@@ -45,15 +45,23 @@ class Kuppa extends Mario
 		this.jump_lt.src = this.img_dir + "/Kuppa_lt2.png";
 		this.jump_cen = new Image();
 		this.jump_cen.src = this.img_dir + "/Kuppa_center.png";
-
-		this.active = true;
-		this.health = 3;
+	
 		this.face_rt = false;
 		this.jump = false;
 		this.task_cnt = 0;
 		this.task = 0;
 		this.damage = false;
 		this.damage_cnt = 0;
+
+		// health
+		this.active = true;
+		this.health = 3;
+		this.health_max = 3;
+		this.start_x = this.x;
+		this.start_y = this.y;
+
+		// sound
+		this.puff_sound = './sound/puff.mp3';
 	}
 
 	// ---------------------------------------------------------------------------
@@ -110,8 +118,7 @@ class Kuppa extends Mario
 	}
 
 	// --------------------------------------------------
-	turn_face(play)
-	{
+	turn_face(play) {
 		if (play.x <= this.x){
 			this.chg_image ("left");
 			this.face_rt = false;
@@ -122,8 +129,7 @@ class Kuppa extends Mario
 	}
 
 	// -----------------------------------------------------
-	hit(obj, dir)
-	{
+	hit(obj, dir) {
 		if (obj.type == "player") {
 			if (dir == "down"){
 				obj.is_hit();
@@ -136,30 +142,42 @@ class Kuppa extends Mario
 	}
 
 	// ---------------------------------------------
-	is_hit()
-	{
-		if (this.health > 0 && this.damage == false)
-		{
+	is_hit() {
+		if (this.health > 0 && this.damage == false) {
 			this.health -= 1;
 			this.damage = true;
 			// console.log("Mario hit: " + this.health);
 		} 
-		if (this.health == 0)
-		{
+
+		if (this.health == 0) {
 			this.active = false;
+			this.play_death_sound();
 		}
 
-		if (this.damage)
-		{
+		if (this.damage) {
 			++this.damage_cnt;
-		}	
-		if (this.damage_cnt == 4)
-		{
+		}
+
+		if (this.damage_cnt == 4) {
 			this.damage_cnt = 0;
 			this.damage = false;
 		}
-
 	}
+
+	// -----------------------------------------------------------------
+	restart() {
+		this.active = true;
+		this.health = this.health_max;
+		this.x = this.start_x;
+		this.y = this.start_y;
+	}
+
+	// --------------------------------------------------
+	play_death_sound() {
+		var new_sound = new Sound(this.puff_sound);
+		new_sound.play();
+	}
+
 
 }
 
